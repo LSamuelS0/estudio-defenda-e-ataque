@@ -122,7 +122,7 @@ def build_calca_v2():
         row=[]
         for k in range(NB):
             a=2*math.pi*k/NB; n=Vector((math.sin(a),-math.cos(a),0))
-            row.append(max(r_body(z,n)+0.0115, r_tunica(z,n)+0.0035))
+            row.append(max(r_body(z,n)+0.0115, r_tunica(z,n)+0.0045, r_tunica(min(B1+0.006,z+0.008),n)+0.0045))
         for _ in range(4): row=[(row[k-1]+2*row[k]+row[(k+1)%NB])/4 for k in range(NB)]
         RBZ.append(row)
     for _ in range(2):   # suaviza na altura
@@ -145,9 +145,9 @@ def build_calca_v2():
     ring=[]
     for k in range(NB):
         a=2*math.pi*k/NB; n=Vector((math.sin(a),-math.cos(a),0)); o0=Vector((0,0.01,0))
-        P=[(min(RBZ[0][k]-0.002, r_in(n,B0-0.002)),B0+0.004),(RBZ[0][k]-0.0012,B0)]
+        P=[(max(RBZ[0][k]-0.0035, r_in(n,B0+0.003)),B0+0.003),(RBZ[0][k]-0.0012,B0)]
         P+=[(RBZ[q][k],ZS[q]) for q in range(1,8)]
-        P+=[(RBZ[8][k]-0.0012,B1),(min(RBZ[8][k]-0.002, r_in(n,B1+0.002)),B1-0.004)]
+        P+=[(RBZ[8][k]-0.0012,B1),(max(RBZ[8][k]-0.0035, r_in(n,B1-0.003)),B1-0.003)]
         ring.append([bm.verts.new(o0+Vector((0,0,z))+n*r) for r,z in P])
     np_=len(ring[0])
     for k in range(NB):
@@ -255,7 +255,7 @@ def build_calca_v2():
     # tampa do cinto (borda dobrada por dentro): couro fosco escuro, sem brilho de céu
     me.materials.append(lib['sola'])
     for f in me.polygons:
-        if f.material_index==1 and abs(f.normal.z)>0.5: f.material_index=3
+        pass
     pintar(ob,nbase,npan)
     # degrau da borda + filete de bronze como material próprio
     AU=me.attributes['aba_u'].data; AV=me.attributes['aba_v'].data; AF=me.attributes['aba_f'].data
@@ -307,7 +307,7 @@ def pintar(ob,nbase,npan):
                 elif u<BORDA or vv<BORDA: c=mix(PB,(0.32,0.32,0.34),0.5+0.5*n)
                 else: c=mix(PC,(0.25,0.245,0.27),0.5+0.5*n)
                 if front: c=mix(c,(0.05,0.05,0.06),0.45*sstep(0.92,0.955,c0.z))
-            elif f.material_index==3: c=(0.10,0.065,0.04)
+            elif f.material_index==3: c=(0.22,0.14,0.08)
             elif B0<c0.z<B1:
                 e=min(c0.z-B0,B1-c0.z); c=mix(BELTE,BELT,sstep(0,0.005,e)); c=mix(c,(0.28,0.18,0.10),0.35+0.35*n)
             else:

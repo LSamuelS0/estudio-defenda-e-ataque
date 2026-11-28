@@ -26,8 +26,8 @@ LAC=(1.20,1.425)
 def classe(p,parte):
     ax=abs(p.x)
     if parte==1:
-        if 0.468<ax<0.472 or 0.502<ax<0.506 or 0.566<ax<0.570 or 0.598<ax<0.602 or 0.630<ax<0.634: return 'cobre'
-        if 0.472<=ax<=0.502: return 'couro'
+        if 0.468<ax<0.472 or 0.502<ax<0.506 or 0.566<ax<0.570 or 0.598<ax<0.602 or 0.630<ax<0.634: return 'cobre_m'
+        if 0.472<=ax<=0.502: return 'couro_m'
         if ax>=0.570: return 'faixa'
         return 'corpo'
     if parte==2: return 'faixa' if p.z>1.462 else 'corpo'
@@ -45,8 +45,9 @@ def classe(p,parte):
         d=dV(p)
         if d<0.014: return 'faixa_c'
         if d<0.018: return 'cobre_c'
+        if abs(ax-0.108)<0.0035 and 0.965<p.z<1.245: return 'cobre_c'
     return 'corpo'
-OFF={'faixa_c':0.0004,'cobre_c':0.0007,'faixa':0.0012,'cobre':0.0018,'couro':0.0028,'escuro':-0.0025,'corpo':0.0}
+OFF={'faixa_c':0.0004,'cobre_c':0.0007,'couro_m':0.0012,'cobre_m':0.0008,'faixa':0.0012,'cobre':0.0018,'couro':0.0028,'escuro':-0.0025,'corpo':0.0}
 def pants_hull(z):
     return HULL.get(round(z,4))
 HULL={}
@@ -79,7 +80,7 @@ def casca_superior(bm, lp, lc):
         t=bmesh.new(); t.from_mesh(bpy.data.objects[nm].data); m=bpy.data.meshes.new('t'); t.to_mesh(m); t.free(); tmp.from_mesh(m); bpy.data.meshes.remove(m)
     bmesh.ops.remove_doubles(tmp, verts=tmp.verts, dist=0.0003)
     M_={}; exec(bpy.data.texts['sb_materiais.py'].as_string(),M_)
-    Fz=lambda c: c.z-0.990
+    Fz=lambda c: c.z-0.965
     Fx=lambda c: 0.660-abs(c.x)
     Fn=lambda c: 1.437-c.z
     for ff in (Fz,Fx,Fn): M_['cortar_por_campo'](tmp,ff)
@@ -93,9 +94,9 @@ def casca_superior(bm, lp, lc):
     for nm in ('SB_Corpo_Torso','SB_Corpo_Bracos','SB_Corpo_Antebracos','SB_Corpo_Punhos','SB_Corpo_Pescoco'):
         t=bmesh.new(); t.from_mesh(bpy.data.objects[nm].data); m=bpy.data.meshes.new('t'); t.to_mesh(m); t.free(); bb.from_mesh(m); bpy.data.meshes.remove(m)
     bvb=BVHTree.FromBMesh(bb); bb.free()
-    def off(p): return 0.0055+0.008*sstep(0.630,0.660,abs(p.x))
+    def off(p): return 0.0055+0.008*sstep(0.630,0.660,abs(p.x))+0.002*sstep(1.10,1.0,p.z)
     inner=[v for v in tmp.verts if not v.is_boundary]
-    for it in range(14):
+    for it in range(40):
         new={}
         for v in inner:
             nb=[e.other_vert(v).co for e in v.link_edges]; new[v]=v.co.lerp(sum(nb,Vector())/len(nb),0.5)
@@ -108,6 +109,26 @@ def casca_superior(bm, lp, lc):
     for v in tmp.verts:
         h=bvb.find_nearest(v.co)
         if h[0] is not None and (v.co-h[0]).dot(h[1])<off(v.co)-0.001: v.co=h[0]+h[1]*off(v.co)
+    # cintura (z<1.08): superfície radial suave (sem dobras no degrau do short)
+    bt=bmesh.new(); tt=bmesh.new(); tt.from_mesh(bpy.data.objects['SB_Corpo_Torso'].data); mm=bpy.data.meshes.new('t'); tt.to_mesh(mm); tt.free(); bt.from_mesh(mm); bpy.data.meshes.remove(mm)
+    bvt=BVHTree.FromBMesh(bt); bt.free()
+    def rr(z,d):
+        o=Vector((0,0.0,z))+d*0.4; h=bvt.ray_cast(o,-d,0.6); return (0.4-h[3]) if h[0] else None
+    for v in tmp.verts:
+        z=v.co.z
+        if z>1.10: continue
+        d=Vector((v.co.x,v.co.y,0))
+        if d.length<1e-4: continue
+        d.normalize()
+        rs=[rr(z+dz,d) for dz in (-0.03,-0.015,0,0.015,0.03)]
+        rs=[x for x in rs if x]
+        if not rs: continue
+        R=sum(rs)/len(rs)+0.0075
+        R=max(R, (rr(z,d) or 0)+0.0055)
+        w=sstep(1.10,1.06,z)
+        cur=Vector((v.co.x,v.co.y,0)).length
+        r=cur*(1-w)+R*w
+        v.co.x=d.x*r; v.co.y=d.y*r
     # punho: borda dobra para dentro até a pele
     # borda do punho lisa: alinha o anel da borda numa seção reta em |x| 0.660 e suaviza
     bnd0=[v for v in tmp.verts if v.is_boundary and abs(v.co.x)>0.64]
@@ -228,7 +249,7 @@ def build_colete():
         if isinstance(e,bmesh.types.BMVert): e.co.x*=-1
     # troca tronco alto + mangas pela casca contínua
     lc=bm.verts.layers.int.new('casca')
-    bmesh.ops.delete(bm, geom=[f for f in bm.faces if any(v[lp]==1 for v in f.verts) or (all(v[lp]==0 for v in f.verts) and f.calc_center_median().z>1.012)], context='FACES')
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if any(v[lp]==1 for v in f.verts) or (all(v[lp]==0 for v in f.verts) and f.calc_center_median().z>0.975)], context='FACES')
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
     casca_superior(bm, lp, lc)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -244,6 +265,7 @@ def build_colete():
     campos=[lambda p:F_hem(p)-0.022, lambda p:F_hem(p)-0.026]
     campos+=[frente_lim(a) for a in (0.030,0.034,0.084,0.088)]
     campos+=[costas_lim(a) for a in (0.030,0.034,0.084,0.088)]
+    campos+=[lambda p:max(abs(abs(p.x)-0.108)-0.0035, 0.965-p.z, p.z-1.245, 0.02-p.y)]
     campos+=[lambda p:max(abs(p.x)-0.012, LAC[0]-p.z, p.z-LAC[1], p.y+0.035)]
     campos+=[lambda p:max(dV(p)-0.014, 0.02-p.y), lambda p:max(dV(p)-0.018, 0.02-p.y)]
     campos+=[(lambda a:(lambda p:abs(p.x)-a))(a) for a in (0.468,0.472,0.502,0.506,0.566,0.570,0.598,0.602,0.630,0.634)]
@@ -263,7 +285,7 @@ def build_colete():
     for v in bm.verts:
         c=classe(v.co,v[lp]); o=OFF[c]
         if o: v.co+=v.normal*o
-    MAT={'cobre':1,'cobre_c':1,'couro':2}
+    MAT={'cobre':1,'cobre_c':1,'cobre_m':1,'couro':2,'couro_m':2}
     me=bpy.data.meshes.new('Item_Colete_Sombrio_SB'); 
     fcls=[]
     for f in bm.faces:
@@ -281,7 +303,7 @@ def build_colete():
     me.materials.clear()
     for k in ('tecido','metal','couro'): me.materials.append(lib[k])
     for f,c in zip(me.polygons,fcls): f.material_index=MAT.get(c,0)
-    COR={'faixa_c':(0.30,0.29,0.315),'cobre_c':(0.55,0.38,0.17),'corpo':(0.165,0.155,0.185),'faixa':(0.30,0.29,0.315),'cobre':(0.55,0.38,0.17),'couro':(0.30,0.19,0.11),'escuro':(0.06,0.055,0.07)}
+    COR={'couro_m':(0.30,0.19,0.11),'cobre_m':(0.55,0.38,0.17),'faixa_c':(0.30,0.29,0.315),'cobre_c':(0.55,0.38,0.17),'corpo':(0.165,0.155,0.185),'faixa':(0.30,0.29,0.315),'cobre':(0.55,0.38,0.17),'couro':(0.30,0.19,0.11),'escuro':(0.06,0.055,0.07)}
     ca=me.color_attributes.new('Col','FLOAT_COLOR','CORNER')
     for f,c in zip(me.polygons,fcls):
         for li in f.loop_indices:
@@ -411,15 +433,16 @@ def add_filetes_costas(ob):
             pts=[]
             for dx in (-0.0035,0.0035):
                 h=bvh.ray_cast(Vector((sx*(0.108+dx),0.6,z)),Vector((0,-1,0)),1.0)
-                pts.append(h[0]+Vector(h[1])*0.0016 if h[0] else None)
+                pts.append(h[0]+Vector(h[1])*0.0042 if h[0] else None)
             if None in pts: continue
             rowL.append(bm.verts.new(pts[0])); rowR.append(bm.verts.new(pts[1]))
         for i in range(len(rowL)-1):
             q=(rowL[i],rowR[i],rowR[i+1],rowL[i+1])
             f=bm.faces.new(q if sx>0 else q[::-1]); novas.append(f)
+    lf=bm.verts.layers.int.get('fita') or bm.verts.layers.int.new('fita')
     for f in novas:
         f.material_index=1
-        for v in f.verts: v[lp]=0
+        for v in f.verts: v[lp]=0; v[lf]=1
         f.normal_update()
         if f.normal.y<0: f.normal_flip()
     bm.to_mesh(me); bm.free()
@@ -446,7 +469,7 @@ def wt(z,ax,s):
     w['upperarm'+s]=ua
     return w
 def wa(ax,s):
-    a=sstep(0.11,0.20,ax); b=sstep(0.33,0.47,ax); h=sstep(0.600,0.650,ax)
+    a=sstep(0.11,0.20,ax); b=sstep(0.34,0.46,ax); h=sstep(0.600,0.650,ax)
     return {'clavicle'+s:(1-a)*0.7,'spine_03':(1-a)*0.3,'upperarm'+s:a*(1-b),'lowerarm'+s:a*b*(1-h),'hand'+s:a*b*h}
 CHZ=[0.93,0.82,0.71,0.60]
 def criar_ossos(ob):
@@ -525,7 +548,7 @@ def pesos(ob):
     for v in me.vertices:
         p=v.co; part=pa.data[v.index].value; ax=abs(p.x)
         if part not in (0,1): continue
-        f=sstep(1.03,1.12,p.z) if CAS[v.index]==1 else sstep(1.16,1.26,p.z)*sstep(0.09,0.15,ax)*(1-sstep(0.30,0.38,ax))
+        f=sstep(1.03,1.12,p.z)*(1-sstep(0.27,0.33,ax)) if CAS[v.index]==1 else sstep(1.16,1.26,p.z)*sstep(0.09,0.15,ax)*(1-sstep(0.30,0.38,ax))
         if f<=0: continue
         sd='_l' if p.x>=0 else '_r'; acc={}
         for co,k,dd in kdb.find_n(p,8):
@@ -545,10 +568,10 @@ def pesos(ob):
     bmw=bmesh.new(); bmw.from_mesh(me); bmw.verts.ensure_lookup_table()
     nbw=[[e.other_vert(v).index for e in v.link_edges] for v in bmw.verts]; bmw.free()
     CA2=[x.value for x in me.attributes['casca'].data] if 'casca' in me.attributes else [0]*len(me.vertices)
-    reg=[v.index for v in me.vertices if pa.data[v.index].value in (0,1) and v.co.z>1.03 and (CA2[v.index]==1 or abs(v.co.x)<0.30)]
+    reg=[v.index for v in me.vertices if pa.data[v.index].value in (0,1) and v.co.z>1.03 and abs(v.co.x)<0.36]
     def gw(i): return {ob.vertex_groups[g.group].name:g.weight for g in me.vertices[i].groups}
     W={i:gw(i) for i in range(len(me.vertices))}
-    for _ in range(4):
+    for _ in range(10):
         NW={}
         for i in reg:
             sd='_l' if me.vertices[i].co.x>=0 else '_r'; acc=dict(W[i])
@@ -586,6 +609,25 @@ def pesos(ob):
         for n_,w_ in new.items():
             if w_<0.004: continue
             vg=ob.vertex_groups.get(n_) or ob.vertex_groups.new(name=n_); vg.add([v.index],w_,'REPLACE')
+    # fitas das costas seguem exatamente o tecido embaixo (não afundam)
+    if 'fita' in me.attributes:
+        FI=[x.value for x in me.attributes['fita'].data]
+        from mathutils import kdtree as _k2
+        base=[v for v in me.vertices if FI[v.index]==0 and pa.data[v.index].value==0]
+        kd2=_k2.KDTree(len(base))
+        for k,v in enumerate(base): kd2.insert(v.co,k)
+        kd2.balance()
+        for v in me.vertices:
+            if FI[v.index]!=1: continue
+            acc={}
+            for co,k,dd in kd2.find_n(v.co,8):
+                for g in base[k].groups:
+                    n_=ob.vertex_groups[g.group].name; acc[n_]=acc.get(n_,0)+g.weight/(dd+0.001)
+            tt=sum(acc.values()) or 1
+            for g in list(v.groups): ob.vertex_groups[g.group].remove([v.index])
+            for n_,w_ in acc.items():
+                if w_/tt<0.004: continue
+                (ob.vertex_groups.get(n_) or ob.vertex_groups.new(name=n_)).add([v.index],w_/tt,'REPLACE')
     rig=bpy.data.objects['Rig_Shadowbound']; ref=bpy.data.objects['SB_Corpo_Torso']
     ob.parent=rig; ob.matrix_parent_inverse=ref.matrix_parent_inverse.copy(); ob.location=ref.location
     am=ob.modifiers.get('Armature') or ob.modifiers.new('Armature','ARMATURE'); am.object=rig
@@ -596,7 +638,7 @@ def finalizar(ob):
     bpy.ops.object.modifier_apply(modifier='E')
     bpy.ops.object.shade_smooth_by_angle(angle=math.radians(55))
 def tudo():
-    ob=build_colete(); add_lacos(ob); finalizar(ob); add_filetes_costas(ob)
+    ob=build_colete(); add_lacos(ob); finalizar(ob)
     criar_ossos(ob); pesos(ob)
     bpy.data.objects['Rig_Shadowbound'].data.pose_position='POSE'
     return ob

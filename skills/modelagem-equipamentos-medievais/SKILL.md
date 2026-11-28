@@ -140,6 +140,9 @@ Luz neutra; vista lateral, frontal, traseira e close dos materiais. Tem que dar 
 - **Detalhes de cobre**: faixas da frente com filete dos dois lados, V nas costas, dois X do cordão (couro 3D com 8 ilhoses de bronze). Filetes finos laterais = FITA projetada no tecido (BVH + normal × 1,6 mm), nunca corte de malha (serrilha).
 - **Saia em ponta** com 3 correntes de 3 ossos (`colete_saia_l/r/tras_1..3`). Esticamento restante na corrida = ponta da saia subindo com o joelho (conferir visualmente).
 - Validação: ombro, gola e punho de perto (frente, 3/4, costas, lado) com a capa ESCONDIDA, parado e correndo.
+- **Anti-enrugado (28/11)**: (1) na cintura (z<1,10) a casca vira superfície radial suave (média do raio do corpo em ±3 cm de altura) — o degrau do short do corpo-base criava dobras/camadas sobrepostas acima do cinto; (2) manga abaixo de |x| 0,33 usa pesos procedurais por posição (clavícula→braço→antebraço, cotovelo 0,34–0,46), não os da pele (a pele low-poly do cotovelo deixava a braçadeira em zigue-zague); (3) braçadeira/filetes da manga com degrau pequeno (0,8–1,2 mm); (4) 10 passadas de suavização de pesos no tronco alto.
+- **Filetes/detalhes finos nas costas**: cortar no próprio tecido da casca (malha densa = corte limpo), NÃO fita separada — a fita afundava/tracejava no movimento.
+- **Cinto**: o lábio de cima e de baixo nunca entra na roupa de baixo (raio ≥ roupa + 0,8 mm); o raio do cinto considera também a roupa 8 mm acima (evita o colete aparecer por cima da borda).
 
 ## 14. Otimização
 Sem geometria desnecessária nem excesso de polígonos em áreas pouco visíveis; LOD quando necessário; reutilizar materiais; sem geometria duplicada; preservar a silhueta; compatível com a exportação. Não reduzir a ponto de comprometer a forma.

@@ -19,6 +19,13 @@ description: Use ao gerar, desenhar, corrigir ou revisar sprites 2D de personage
 3. Preserve a anatomia do personagem em todos os quadros. **É proibido duplicar membros, mãos, pés ou dedos.** Confira o contorno e siga cada membro visível até sua articulação. Represente o que estiver encoberto pela perspectiva ou pelo traje com oclusão coerente. Cada acessório deve aparecer uma vez e sua empunhadura deve corresponder à mão definida.
 4. Preserve a escala e o pivô, deixe margem transparente para o personagem inteiro e confira a leitura da silhueta no tamanho de jogo. Corrija cortes, restos de fundo e variações involuntárias de volume ou contorno.
 
+## Preserve o rosto, os gestos e a empunhadura
+
+- Fixe o rosto, a expressão e os traços visíveis a partir da ficha aprovada de cada direção. Durante a caminhada, preserve o formato e o brilho dos olhos, a abertura do capuz e o gesto de cada mão. A perspectiva pode ocultar traços conforme a ficha. No Manto Sombrio, mostre dois olhos na frente, um em cada perfil e nenhum de costas.
+- Quando a mão empunha um cajado ou uma arma, desenhe os dedos envolvendo o cabo e mantenha a ligação visível entre manga, punho e mão. No perfil, exponha o suficiente da mão do lado distante para a empunhadura ficar legível. Preserve a mão anatômica e o gesto, sem acrescentar outra mão.
+- Anime a arma junto com o punho, mantendo o ponto de pega preso à mão em cada quadro. Durante a caminhada com o cajado carregado, mantenha a ponta inferior suspensa acima da linha do chão e deixe a altura e a inclinação acompanharem o movimento da mão. Contato com o chão exige uma ação intencional de apoio.
+- Revise em loop e quadro a quadro para detectar olhos que somem, dedos que mudam de gesto, objetos soltos e pontas que deslizam pelo chão.
+
 ## Reaplique a animação às outras skins
 
 - Nesta etapa do Estúdio, cada skin é um visual completo. Animações do Manto Sombrio com cajado azul e do Manto de Cristais Roxos pertencem ao mesmo mago. Use o ciclo aprovado de uma skin como guia de poses para a outra.

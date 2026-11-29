@@ -5,10 +5,12 @@ description: Use ao gerar, desenhar, corrigir ou revisar sprites 2D de personage
 
 # Geração e criação de sprites 2D
 
-## Prepare as referências
+## Crie as quatro vistas estáticas antes da animação
 
-- Identifique o personagem, a skin, a ação, a vista e a fase de cada quadro. Use a arte aprovada para fixar proporções, silhueta, paleta e detalhes. Para partes ocultas na referência, prepare uma vista de referência coerente antes de produzir o ciclo.
-- Para a caminhada em quatro direções, use frente para baixo da tela, costas para cima da tela e perfis voltados para a esquerda e para a direita da tela. Defina a mão anatômica que segura o acessório antes de desenhar os perfis.
+1. Parta da imagem enviada para identificar o personagem, a skin, as proporções, a silhueta, a paleta e os acessórios. Registre a mão anatômica que segura cada acessório.
+2. Complete uma ficha estática em pose neutra com **frente, perfil esquerdo, perfil direito e costas**. Reaproveite a imagem enviada na vista correspondente se ela já mostrar o corpo inteiro na orientação necessária. Gere as vistas faltantes como imagens separadas. Se a imagem estiver em três quartos, use-a como referência visual e crie também a frente.
+3. Compare as quatro imagens lado a lado. Confira a mesma escala, altura, linha do chão e os mesmos detalhes do traje. Revise a anatomia, as oclusões e a mão do acessório em cada vista. Corrija divergências antes de iniciar qualquer quadro de animação.
+4. Com as quatro vistas revisadas, use a imagem estática da direção correspondente como referência para todos os quadros daquela sequência. Na caminhada, frente é para baixo da tela, costas é para cima, e cada perfil olha para o lado em que o personagem se desloca.
 
 ## Gere uma vista por sequência
 

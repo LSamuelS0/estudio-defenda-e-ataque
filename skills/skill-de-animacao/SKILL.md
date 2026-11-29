@@ -5,7 +5,7 @@ description: Use ao planejar, criar, revisar ou exportar animações 2D de perso
 
 # Skill de animação
 
-Esta skill reúne as regras de animação 2D, efeitos em pincel, anatomia e equipamento modular, padrões de personagens, continuidade do Estúdio Defenda e Ataque e o fluxo de inspeção/suavização de spritesheets. Use-a como referência única ao produzir assets ou orientar outra IA.
+Esta skill reúne as regras de animação 2D, efeitos em pincel, anatomia e equipamento modular, padrões de personagens, continuidade do Estúdio Defenda e Ataque e o fluxo de inspeção/suavização de spritesheets. Use-a como referência geral. Para gerar ou revisar vistas e sequências de skins completas, aplique as regras da [skill de sprites 2D](../geracao-de-sprites-2d/SKILL.md).
 
 ## 1. Objetivo e estilo do projeto
 

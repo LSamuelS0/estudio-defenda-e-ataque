@@ -15,9 +15,10 @@ description: Use ao gerar, desenhar, corrigir ou revisar sprites 2D de personage
 ## Gere uma vista por sequência
 
 1. Produza e revise cada direção separadamente. Use a referência correspondente à vista em todos os quadros. Monte a prancha com várias direções depois que as sequências passarem pela revisão.
-2. Mude a pose mantendo a orientação de cabeça, tronco, quadril e pés coerente com a vista. Refaça quadros que misturem formas de frente, perfil ou costas na mesma passada. Espelhamento exige revisão da mão do acessório e dos detalhes assimétricos.
-3. Preserve a anatomia do personagem em todos os quadros. **É proibido duplicar membros, mãos, pés ou dedos.** Confira o contorno e siga cada membro visível até sua articulação. Represente o que estiver encoberto pela perspectiva ou pelo traje com oclusão coerente. Cada acessório deve aparecer uma vez e sua empunhadura deve corresponder à mão definida.
-4. Preserve a escala e o pivô, deixe margem transparente para o personagem inteiro e confira a leitura da silhueta no tamanho de jogo. Corrija cortes, restos de fundo e variações involuntárias de volume ou contorno.
+2. Trate a ficha estática aprovada como referência visual de cada quadro. Preserve a projeção, as proporções e os detalhes do rosto, capuz, traje, botas e arma. As mudanças de silhueta devem vir da pose e do movimento do traje. Refaça quadros que introduzam mudanças de desenho ou de perspectiva. Espelhamento exige revisão da mão do acessório e dos detalhes assimétricos.
+3. Nos perfis esquerdo e direito, mantenha cabeça, tronco, quadril, braços, pernas e botas na projeção lateral da ficha. Flexione quadril, joelho e tornozelo no plano da passada. O pé pode inclinar de perfil para o contato e a saída do solo. Refaça botas que apontem para a câmera ou mostrem a sola de frente por uma rotação incompatível com a vista.
+4. Preserve a anatomia do personagem em todos os quadros. **É proibido duplicar membros, mãos, pés ou dedos.** Confira o contorno e siga cada membro visível até sua articulação. Represente o que estiver encoberto pela perspectiva ou pelo traje com oclusão coerente. Cada acessório deve aparecer uma vez e sua empunhadura deve corresponder à mão definida.
+5. Preserve a escala e o pivô, deixe margem transparente para o personagem inteiro e confira a leitura da silhueta no tamanho de jogo. Corrija cortes, restos de fundo e variações involuntárias de volume ou contorno.
 
 ## Preserve o rosto, os gestos e a empunhadura
 
@@ -25,6 +26,12 @@ description: Use ao gerar, desenhar, corrigir ou revisar sprites 2D de personage
 - Quando a mão empunha um cajado ou uma arma, desenhe os dedos envolvendo o cabo e mantenha a ligação visível entre manga, punho e mão. No perfil, exponha o suficiente da mão do lado distante para a empunhadura ficar legível. Preserve a mão anatômica e o gesto, sem acrescentar outra mão.
 - Anime a arma junto com o punho, mantendo o ponto de pega preso à mão em cada quadro. Durante a caminhada com o cajado carregado, mantenha a ponta inferior suspensa acima da linha do chão e deixe a altura e a inclinação acompanharem o movimento da mão. Contato com o chão exige uma ação intencional de apoio.
 - Revise em loop e quadro a quadro para detectar olhos que somem, dedos que mudam de gesto, objetos soltos e pontas que deslizam pelo chão.
+
+## Coordene braços, pernas e arma na passada
+
+- Bloqueie as poses principais da passada e seus intervalos. Alterne o pé de apoio e faça o braço livre contrabalançar a perna oposta. Ajuste a amplitude do braço armado ao peso e à forma de carregar a arma. Ombro, cotovelo e punho devem reagir à passada, mantendo legível o gesto de empunhar.
+- Trate mão e arma como uma ligação firme. Use o mesmo ponto de pega no cabo, mantenha as proporções da arma e mova a arma como peça rígida com o punho. A inclinação pode variar gradualmente com o braço. Corrija qualquer deslize do cabo entre os dedos, tremor independente ou salto entre quadros.
+- Aplique os princípios de animação 2D pertinentes à marcha: poses de contato, transferência de peso, passagem e elevação, com arcos naturais, ritmo e espaçamento coerentes. Use ação sobreposta no manto e preserve o apoio do pé durante a fase em que ele sustenta o peso. Confira a passagem entre o fim e o início do ciclo.
 
 ## Reaplique a animação às outras skins
 
@@ -34,5 +41,5 @@ description: Use ao gerar, desenhar, corrigir ou revisar sprites 2D de personage
 ## Revise antes de importar
 
 - Percorra a sequência quadro a quadro para verificar vista, anatomia, empunhadura e oclusão. No piloto do mago, o perfil esquerdo deve mostrar um perfil coerente e um único cajado ligado à mão certa, sem uma segunda mão gerada junto da empunhadura.
-- Toque cada direção em loop. Confira a alternância das passadas, o contato dos pés, a transição do último para o primeiro quadro e a estabilidade do pivô. Refaça os quadros reprovados antes de exportar.
+- Toque cada direção em loop. Confira a alternância das passadas, o contato dos pés, os ângulos das botas no perfil, a coordenação entre braços e pernas, a estabilidade da pega, a transição do último para o primeiro quadro e a estabilidade do pivô. Refaça os quadros reprovados antes de exportar.
 - Exporte com fundo transparente e importe no Estúdio para conferir o ciclo no tamanho de uso. Para requisitos gerais de rigs, efeitos e exportação, consulte a [skill de animação](../skill-de-animacao/SKILL.md).

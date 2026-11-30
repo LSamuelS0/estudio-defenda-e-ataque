@@ -17,8 +17,9 @@ description: Use ao gerar, desenhar, corrigir ou revisar sprites 2D de personage
 1. Produza e revise cada direção separadamente. Use a referência correspondente à vista em todos os quadros. Monte a prancha com várias direções depois que as sequências passarem pela revisão.
 2. Trate a ficha estática aprovada como referência visual de cada quadro. Preserve a projeção, as proporções e os detalhes do rosto, capuz, traje, botas e arma. As mudanças de silhueta devem vir da pose e do movimento do traje. Refaça quadros que introduzam mudanças de desenho ou de perspectiva. Espelhamento exige revisão da mão do acessório e dos detalhes assimétricos.
 3. Nos perfis esquerdo e direito, mantenha cabeça, tronco, quadril, braços, pernas e botas na projeção lateral da ficha. Flexione quadril, joelho e tornozelo no plano da passada. O pé pode inclinar de perfil para o contato e a saída do solo. Refaça botas que apontem para a câmera ou mostrem a sola de frente por uma rotação incompatível com a vista.
-4. Preserve a anatomia do personagem em todos os quadros. **É proibido duplicar membros, mãos, pés ou dedos.** Confira o contorno e siga cada membro visível até sua articulação. Represente o que estiver encoberto pela perspectiva ou pelo traje com oclusão coerente. Cada acessório deve aparecer uma vez e sua empunhadura deve corresponder à mão definida.
-5. Preserve a escala e o pivô, deixe margem transparente para o personagem inteiro e confira a leitura da silhueta no tamanho de jogo. Corrija cortes, restos de fundo e variações involuntárias de volume ou contorno.
+4. Na frente e nas costas, anime a caminhada em profundidade. Mantenha pés e joelhos alinhados sob o quadril e conserve a projeção frontal ou traseira também durante a flexão. De costas, mostre a parte traseira das botas. Ao erguer um pé, a sola pode aparecer voltada para a câmera, com a bota ainda alinhada à direção da marcha. Refaça qualquer quadro que introduza uma bota em perfil, especialmente nas poses de contato.
+5. Preserve a anatomia do personagem em todos os quadros. **É proibido duplicar membros, mãos, pés ou dedos.** Confira o contorno e siga cada membro visível até sua articulação. Represente o que estiver encoberto pela perspectiva ou pelo traje com oclusão coerente. Cada acessório deve aparecer uma vez e sua empunhadura deve corresponder à mão definida.
+6. Preserve a escala e o pivô, deixe margem transparente para o personagem inteiro e confira a leitura da silhueta no tamanho de jogo. Corrija cortes, restos de fundo e variações involuntárias de volume ou contorno.
 
 ## Preserve o rosto, os gestos e a empunhadura
 
@@ -40,6 +41,7 @@ description: Use ao gerar, desenhar, corrigir ou revisar sprites 2D de personage
 
 ## Revise antes de importar
 
+- Coloque a vista estática aprovada ao lado de cada sequência. Compare a projeção de cabeça, tronco, mãos e botas e a posição visível do capuz, dos fechos, das camadas do manto e do acessório. Se uma única parte assumir a vista de outra direção ou perder um detalhe de identidade, corrija o quadro e preserve os quadros já aprovados.
 - Percorra a sequência quadro a quadro para verificar vista, anatomia, empunhadura e oclusão. No piloto do mago, o perfil esquerdo deve mostrar um perfil coerente e um único cajado ligado à mão certa, sem uma segunda mão gerada junto da empunhadura.
 - Toque cada direção em loop. Confira a alternância das passadas, o contato dos pés, os ângulos das botas no perfil, a coordenação entre braços e pernas, a estabilidade da pega, a transição do último para o primeiro quadro e a estabilidade do pivô. Refaça os quadros reprovados antes de exportar.
 - Exporte com fundo transparente e importe no Estúdio para conferir o ciclo no tamanho de uso. Para requisitos gerais de rigs, efeitos e exportação, consulte a [skill de animação](../skill-de-animacao/SKILL.md).

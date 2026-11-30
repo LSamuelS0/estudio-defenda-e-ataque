@@ -35,6 +35,12 @@ description: Use ao gerar, desenhar, corrigir ou revisar sprites 2D de personage
 - Trate mão e arma como uma ligação firme. Use o mesmo ponto de pega no cabo, mantenha as proporções da arma e mova a arma como peça rígida com o punho. A inclinação pode variar gradualmente com o braço. Corrija qualquer deslize do cabo entre os dedos, tremor independente ou salto entre quadros.
 - Aplique os princípios de animação 2D pertinentes à marcha: poses de contato, transferência de peso, passagem e elevação, com arcos naturais, ritmo e espaçamento coerentes. Use ação sobreposta no manto e preserve o apoio do pé durante a fase em que ele sustenta o peso. Confira a passagem entre o fim e o início do ciclo.
 
+## Mostre profundidade preservando a forma
+
+- Use o princípio de esticar e encolher como efeito de projeção em peças rígidas. Na caminhada traseira, abaixe a mão e encurte ligeiramente o comprimento aparente da haste quando ela se inclinar em profundidade. Na fase oposta, eleve a mão e recupere o comprimento aparente à medida que a haste voltar para uma posição mais paralela ao plano da imagem. Faça a transição gradualmente entre os quadros.
+- Preserve a estrutura e a curvatura original da haste, o tamanho e a forma do cristal, o volume da mão e as proporções do personagem. Mantenha um único cajado, com a mesma empunhadura. Aplique o efeito pela pose e pela projeção. Refaça qualquer quadro em que apareçam uma dobra nova, uma mudança de espessura da haste ou uma variação de tamanho no cristal ou nos dedos.
+- Desenhe a mudança de pose do ombro, do cotovelo e do punho junto com a arma. Compare as fases extremas e os quadros intermediários. No piloto do mago, o terceiro quadro deve mostrar o braço avançando de forma legível, com o cajado ainda preso à mão e sem alteração de sua estrutura.
+
 ## Reaplique a animação às outras skins
 
 - Nesta etapa do Estúdio, cada skin é um visual completo. Animações do Manto Sombrio com cajado azul e do Manto de Cristais Roxos pertencem ao mesmo mago. Use o ciclo aprovado de uma skin como guia de poses para a outra.
